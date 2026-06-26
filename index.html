@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Y si sí? — ysisi.com.mx</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#f0f0f0;font-family:system-ui,sans-serif;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid rgba(255,255,255,0.06);position:sticky;top:0;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);z-index:100}
+.logo{font-size:20px;font-weight:900;background:linear-gradient(90deg,#00a650,#fff,#ce1126);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:10px}
+.nav-links a{color:rgba(255,255,255,0.55);font-size:13px;text-decoration:none;padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.12)}
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;position:relative;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(0,166,80,0.18),rgba(206,17,38,0.08),transparent)}
+.badge{background:rgba(0,166,80,0.15);border:1px solid rgba(0,166,80,0.4);border-radius:100px;padding:8px 20px;font-size:13px;color:#00a650;margin-bottom:24px}
+.pre-title{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#00a650;margin-bottom:16px}
+h1{font-size:clamp(72px,18vw,160px);font-weight:900;line-height:0.9;letter-spacing:-4px;background:linear-gradient(160deg,#fff,rgba(255,255,255,0.7));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.accent{font-size:clamp(72px,18vw,160px);font-weight:900;line-height:0.9;letter-spacing:-4px;background:linear-gradient(90deg,#00a650,#fff,#ce1126);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:32px}
+.hero-sub{font-size:clamp(16px,3vw,20px);color:rgba(255,255,255,0.55);max-width:480px;line-height:1.6}
+.countdown-section{background:linear-gradient(135deg,rgba(0,166,80,0.12),transparent);padding:60px 24px;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);text-align:center}
+.section-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:12px}
+.countdown-title{font-size:22px;font-weight:700;margin-bottom:4px}
+.countdown-sub{font-size:13px;color:rgba(255,255,255,0.35);margin-bottom:28px}
+.countdown-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.countdown-box{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:16px 20px;min-width:72px;display:flex;flex-direction:column;align-items:center}
+.countdown-num{font-size:40px;font-weight:900;line-height:1;color:#fff}
+.countdown-label{font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;letter-spacing:2px;text-transform:uppercase}
+section.content{padding:80px 24px;max-width:960px;margin:0 auto}
+h2{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-1px;margin-bottom:48px;line-height:1.1}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:28px 24px}
+.card-icon{font-size:32px;margin-bottom:12px}
+.card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.card p{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.6}
+.partidos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.partido{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px}
+.partido.ganado{background:linear-gradient(135deg,rgba(0,166,80,0.18),rgba(0,166,80,0.05));border-color:rgba(0,166,80,0.4)}
+.partido-rival{font-size:20px;font-weight:700;margin-bottom:8px}
+.partido-fecha{font-size:13px;color:rgba(255,255,255,0.35);margin-top:6px}
+.tag{display:inline-block;background:rgba(0,166,80,0.2);color:#00a650;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+.tag.pendiente{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.4)}
+.merch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.merch-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column}
+.merch-emoji{font-size:36px;margin-bottom:16px}
+.merch-nombre{font-size:18px;font-weight:700;margin-bottom:6px}
+.merch-desc{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:16px;flex:1;line-height:1.5}
+.merch-precio{font-size:20px;font-weight:800;color:#00a650}
+.merch-btn{margin-top:14px;background:transparent;border:1px solid rgba(0,166,80,0.4);color:#00a650;border-radius:8px;padding:8px;font-size:13px;cursor:pointer;font-weight:600}
+.dominio-section{background:linear-gradient(135deg,rgba(206,17,38,0.1),transparent);padding:80px 24px;border-top:1px solid rgba(255,255,255,0.05);text-align:center}
+.dominio-inner{max-width:640px;margin:0 auto}
+.dominio-title{font-size:clamp(24px,5vw,40px);font-weight:800;letter-spacing:-1px;margin-bottom:16px}
+.dominio-sub{font-size:16px;color:rgba(255,255,255,0.45);margin-bottom:32px;line-height:1.6}
+.cta-btn{display:inline-block;background:linear-gradient(135deg,#ce1126,#a0001c);color:#fff;padding:14px 36px;border-radius:100px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 32px rgba(206,17,38,0.3)}
+.nota{text-align:center;margin-top:28px;color:rgba(255,255,255,0.25);font-size:13px}
+footer{border-top:1px solid rgba(255,255,255,0.05);padding:28px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-logo{font-size:15px;font-weight:900;background:linear-gradient(90deg,#00a650,#fff,#ce1126);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.footer-note{font-size:12px;color:rgba(255,255,255,0.2)}
+hr{border:none;border-top:1px solid rgba(255,255,255,0.07);margin:0 24px}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">ysisi.com.mx</span>
+  <div class="nav-links">
+    <a href="#merch">Merch</a>
+    <a href="#dominio">Dominio</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">⚽ Mundial 2026 — México ya ganó el primero</div>
+  <p class="pre-title">La pregunta que México lleva décadas haciéndose</p>
+  <h1>¿Y</h1>
+  <span class="accent">si sí?</span>
+  <p class="hero-sub">Sabemos que probablemente no. Pero ningún aficionado mexicano puede evitar preguntárselo. Eso es exactamente de lo que trata este sitio.</p>
+</div>
+
+<div class="countdown-section">
+  <p class="section-label">Próximo partido</p>
+  <p class="countdown-title">México vs. Corea del Sur</p>
+  <p class="countdown-sub">Miércoles 18 de junio · 18:00 hr (CDMX)</p>
+  <div class="countdown-grid">
+    <div class="countdown-box"><span class="countdown-num" id="d">00</span><span class="countdown-label">días</span></div>
+    <div class="countdown-box"><span class="countdown-num" id="h">00</span><span class="countdown-label">horas</span></div>
+    <div class="countdown-box"><span class="countdown-num" id="m">00</span><span class="countdown-label">min</span></div>
+    <div class="countdown-box"><span class="countdown-num" id="s">00</span><span class="countdown-label">seg</span></div>
+  </div>
+</div>
+
+<hr>
+
+<section class="content">
+  <p class="section-label">Fase de grupos</p>
+  <h2>El camino del Tri</h2>
+  <div class="partidos-grid">
+    <div class="partido ganado">
+      <p style="font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:4px">México vs.</p>
+      <p class="partido-rival">Sudáfrica</p>
+      <span class="tag">2 - 0 ✅</span>
+      <p class="partido-fecha">11 de junio</p>
+    </div>
+    <div class="partido">
+      <p style="font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:4px">México vs.</p>
+      <p class="partido-rival">Corea del Sur</p>
+      <span class="tag pendiente">Por jugarse</span>
+      <p class="partido-fecha">18 de junio</p>
+    </div>
+    <div class="partido">
+      <p style="font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:4px">México vs.</p>
+      <p class="partido-rival">Chequia</p>
+      <span class="tag pendiente">Por jugarse</span>
+      <p class="partido-fecha">24 de junio</p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section class="content">
+  <p class="section-label">El argumento</p>
+  <h2>Por qué este año sí podría ser</h2>
+  <div class="grid-3">
+    <div class="card"><div class="card-icon">🏆</div><h3>Sede propia</h3><p>Jugamos en el Azteca. El Coloso de Santa Úrsula ya vibró en el 70 y el 86. La tercera es la vencida.</p></div>
+    <div class="card"><div class="card-icon">⚽</div><h3>Arrancamos ganando</h3><p>2-0 a Sudáfrica en el partido inaugural. La energía está ahí. El equipo también.</p></div>
+    <div class="card"><div class="card-icon">🌍</div><h3>48 selecciones</h3><p>Más equipos, más caminos. Las matemáticas del destino mejoraron considerablemente.</p></div>
+    <div class="card"><div class="card-icon">🤞</div><h3>¿Y si sí?</h3><p>Nadie lo puede descartar del todo. Eso es precisamente el punto.</p></div>
+  </div>
+</section>
+
+<hr>
+
+<section class="content" id="merch">
+  <p class="section-label">Merch</p>
+  <h2>Porta la pregunta</h2>
+  <div class="merch-grid">
+    <div class="merch-card"><div class="merch-emoji">👕</div><div class="merch-nombre">Playera</div><div class="merch-desc">"Y si sí" en verde, blanco y rojo</div><div class="merch-precio">$399 MXN</div><button class="merch-btn">Quiero una →</button></div>
+    <div class="merch-card"><div class="merch-emoji">🧢</div><div class="merch-nombre">Gorra</div><div class="merch-desc">Bordado discreto, estilo streetwear</div><div class="merch-precio">$299 MXN</div><button class="merch-btn">Quiero una →</button></div>
+    <div class="merch-card"><div class="merch-emoji">📌</div><div class="merch-nombre">Sticker Pack</div><div class="merch-desc">5 diseños, vinilo resistente al agua</div><div class="merch-precio">$99 MXN</div><button class="merch-btn">Quiero uno →</button></div>
+    <div class="merch-card"><div class="merch-emoji">☕</div><div class="merch-nombre">Taza</div><div class="merch-desc">Para el café antes del partido, nervios incluidos</div><div class="merch-precio">$249 MXN</div><button class="merch-btn">Quiero una →</button></div>
+  </div>
+  <p class="nota">* Merch disponible próximamente. Regístrate para recibir aviso.</p>
+</section>
+
+<hr>
+
+<div class="dominio-section" id="dominio">
+  <div class="dominio-inner">
+    <p class="section-label">Para marcas y proyectos</p>
+    <h2 class="dominio-title">¿Quieres este dominio?</h2>
+    <p class="dominio-sub"><strong>ysisi.com.mx</strong> es una marca disponible con tracción orgánica real en pleno Mundial 2026. Si representas una marca, agencia o proyecto que quiera llevarse esta frase, hablemos.</p>
+    <a href="mailto:contacto@ysisi.com.mx" class="cta-btn">Contactar →</a>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">ysisi.com.mx</span>
+  <span class="footer-note">Una pregunta pendiente desde 1986.</span>
+</footer>
+
+<script>
+function countdown(){
+  var target=new Date("2026-06-18T18:00:00-06:00");
+  var now=new Date();
+  var diff=target-now;
+  if(diff<=0){document.querySelector('.countdown-section').style.display='none';return;}
+  var d=Math.floor(diff/86400000);
+  var h=Math.floor((diff%86400000)/3600000);
+  var m=Math.floor((diff%3600000)/60000);
+  var s=Math.floor((diff%60000)/1000);
+  document.getElementById('d').textContent=String(d).padStart(2,'0');
+  document.getElementById('h').textContent=String(h).padStart(2,'0');
+  document.getElementById('m').textContent=String(m).padStart(2,'0');
+  document.getElementById('s').textContent=String(s).padStart(2,'0');
+}
+countdown();
+setInterval(countdown,1000);
+</script>
+
+</body>
+</html>
